@@ -1,3 +1,4 @@
 {
-  "installCommand": "corepack prepare pnpm@9.29.1 --activate && pnpm install"
+  "buildCommand": "pnpm install && pnpm build",
+  "installCommand": "pnpm install --no-frozen-lockfile"
 }

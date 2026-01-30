@@ -143,7 +143,7 @@ const Canvas: React.FC = () => {
         <div className="space-y-6">
           <div>
             <h3 className="text-lg text-slate-200 font-medium mb-2">Generating Data Schema</h3>
-            <p className="text-xs text-slate-500 font-mono mb-4">base44_schema_v2.json</p>
+            <p className="text-xs text-slate-500 font-mono mb-4">hyperkit_schema_v2.json</p>
             <div className="p-5 rounded-lg bg-[#0A0A0E] border border-white/5 text-sm text-slate-400 font-mono leading-relaxed relative overflow-hidden">
               <div className="absolute top-0 left-0 w-1 h-full bg-violet-500"></div>
               <span className="text-violet-400">const</span> UserSchema = {'{'}<br />

@@ -15,7 +15,7 @@ export const PricingSection: React.FC = () => {
           features={[
             '1 Project',
             'Community Support',
-            'Base44 branding'
+            'Hyperkit branding'
           ]}
           buttonText="Start Free"
           buttonStyle="secondary"

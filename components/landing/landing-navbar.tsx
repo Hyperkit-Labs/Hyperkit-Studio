@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { Circle } from 'lucide-react';
 import Image from 'next/image';
 
 interface BaseLayoutProps {
@@ -60,12 +59,12 @@ export const BaseLayout: React.FC<BaseLayoutProps> = ({ children }) => {
       `}</style>
 
       <div className="bg-cosmos text-slate-300 antialiased relative min-h-screen selection:bg-violet-500/30 selection:text-violet-100 overflow-x-hidden font-sans">
-        <div className="light-flare"></div>
+        <div className="light-flare" />
 
         <div className="fixed inset-0 pointer-events-none z-0">
-          <div className="absolute inset-0 grid-pattern opacity-40"></div>
-          <div className="absolute top-[20%] left-[20%] w-[500px] h-[500px] bg-violet-900/10 rounded-full blur-[120px]"></div>
-          <div className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-indigo-900/10 rounded-full blur-[120px]"></div>
+          <div className="absolute inset-0 grid-pattern opacity-40" />
+          <div className="absolute top-[20%] left-[20%] w-[500px] h-[500px] bg-violet-900/10 rounded-full blur-[120px]" />
+          <div className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-indigo-900/10 rounded-full blur-[120px]" />
         </div>
 
         <Navigation />
@@ -80,7 +79,7 @@ const Navigation: React.FC = () => {
     const element = document.getElementById(sectionId);
     if (!element) return;
 
-    const offset = 80; // sticky navbar height
+    const offset = 80;
     const elementPosition = element.getBoundingClientRect().top;
     const offsetPosition = elementPosition + window.pageYOffset - offset;
 
@@ -90,46 +89,75 @@ const Navigation: React.FC = () => {
     });
   };
 
-  const link = (id: string, label: string) => (
-    <a
-      href={`#${id}`}
-      onClick={(e) => {
-        e.preventDefault();
-        scrollToSection(id);
-      }}
-      className="text-sm font-medium text-slate-400 hover:text-violet-300 transition-colors cursor-pointer"
-    >
-      {label}
-    </a>
-  );
+  const NavLink = ({
+    label,
+    sectionId,
+    href,
+    external = false,
+  }: {
+    label: string;
+    sectionId?: string;
+    href?: string;
+    external?: boolean;
+  }) => {
+    if (external && href) {
+      return (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm font-medium text-slate-400 hover:text-violet-300 transition-colors"
+        >
+          {label}
+        </a>
+      );
+    }
+
+    return (
+      <a
+        href={`#${sectionId}`}
+        onClick={(e) => {
+          e.preventDefault();
+          scrollToSection(sectionId!);
+        }}
+        className="text-sm font-medium text-slate-400 hover:text-violet-300 transition-colors cursor-pointer"
+      >
+        {label}
+      </a>
+    );
+  };
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-white/5 bg-[#020205]/60 backdrop-blur-xl">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         <div className="flex items-center gap-8">
-            <a
+          <a
             href="#hero"
             onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('hero');
+              e.preventDefault();
+              scrollToSection('hero');
             }}
-            className="flex items-center gap-3 group"
-            >
+            className="flex items-center gap-3"
+          >
             <div className="relative w-24 h-24">
-                <Image
-                src="/hyperkit/hyperkit-header-white.svg" // make sure your logo is in the public folder
+              <Image
+                src="/hyperkit/hyperkit-header-white.svg"
                 alt="Hyperkit Logo"
                 fill
                 className="object-contain"
-                />
+              />
             </div>
-            </a>
+          </a>
 
           <div className="hidden md:flex items-center gap-8 pl-4">
-            {link('features', 'Product')}
-            {link('templates', 'Solutions')}
-            {link('how-it-works', 'Docs')}
-            {link('pricing', 'Pricing')}
+            <NavLink label="Product" sectionId="features" />
+            <NavLink label="Solutions" sectionId="templates" />
+            <NavLink
+              label="Docs"
+              href="https://docs.hyperionkit.xyz/"
+              external
+            />
+            <NavLink label="Pricing" sectionId="pricing" />
           </div>
         </div>
 
@@ -137,12 +165,13 @@ const Navigation: React.FC = () => {
           <a className="text-sm font-medium text-slate-300 hover:text-white transition-colors cursor-pointer">
             Sign in
           </a>
-        <a
-          href="/overview" 
-          className="h-12 px-8 btn-primary text-white rounded-full font-medium text-sm tracking-wide transition-all duration-300 flex items-center gap-2 hover:scale-105"
-        >
-          Start Free
-        </a>
+
+          <a
+            href="/overview"
+            className="h-12 px-8 btn-primary text-white rounded-full font-medium text-sm tracking-wide transition-all duration-300 flex items-center gap-2 hover:scale-105"
+          >
+            Start Free
+          </a>
         </div>
       </div>
     </nav>
